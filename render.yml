@@ -1,0 +1,22 @@
+# Render Blueprint specification for deploying AuraAnalytics on Render.
+# To deploy, go to your Render dashboard, click "New" -> "Blueprint", and connect your repository.
+
+services:
+  - type: web
+    name: aura-analytics
+    env: docker
+    plan: free # Deploys on Render's free tier
+    
+    # Specify the path to your Dockerfile. 
+    # If your repository root is the "app" folder, keep it as "Dockerfile".
+    # If your repository root contains the "app" folder, change this to "app/Dockerfile".
+    dockerfilePath: Dockerfile
+    
+    # If your Git repository root contains the "app" folder (with "app" as a subfolder),
+    # uncomment the line below so Render runs the build context from the "app" directory:
+    # rootDir: app
+
+    # Expose the port (Render handles mapping automatically)
+    envVars:
+      - key: PORT
+        value: 8000
