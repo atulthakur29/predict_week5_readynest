@@ -1,0 +1,532 @@
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>AnalyticsAI Pro — End-to-End Predictive Analytics Platform</title>
+   <meta name="description" content="Full-stack predictive analytics platform with data collection, ETL pipeline, EDA visualizations, machine learning models, and interactive dashboards." />
+   <link rel="stylesheet" href="styles.css" />
+   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+ </head>
+ <body>
+ 
+ <canvas id="particles-canvas"></canvas>
+ <div class="toast-container" id="toast-container"></div>
+ 
+ <div class="app-container">
+ 
+   <!-- ==================== SIDEBAR ==================== -->
+   <aside class="sidebar">
+     <div class="sidebar-logo">
+       <div class="logo-icon">📊</div>
+       <div class="logo-text">AnalyticsAI Pro</div>
+       <div class="logo-sub">Made with Atul</div>
+     </div>
+ 
+     <nav class="sidebar-nav">
+       <div class="nav-section-title" data-i18n="nav-title-overview">Overview</div>
+       <div class="nav-item active" data-section="home" onclick="showSection('home',this)">
+         <span class="nav-icon">🏠</span><span data-i18n="nav-home">Dashboard Home</span>
+       </div>
+ 
+       <div class="nav-section-title" style="margin-top:8px" data-i18n="nav-title-steps">Pipeline Steps</div>
+       <div class="nav-item" data-section="collect" onclick="showSection('collect',this)" id="nav-collect">
+         <span class="nav-icon">🌐</span><span data-i18n="nav-collect">Data Collection</span>
+       </div>
+       <div class="nav-item" data-section="clean" onclick="showSection('clean',this)" id="nav-clean">
+         <span class="nav-icon">🧹</span><span data-i18n="nav-clean">ETL &amp; Cleaning</span>
+       </div>
+       <div class="nav-item" data-section="eda" onclick="showSection('eda',this)" id="nav-eda">
+         <span class="nav-icon">🔍</span><span data-i18n="nav-eda">EDA &amp; Visuals</span>
+       </div>
+       <div class="nav-item" data-section="model" onclick="showSection('model',this)" id="nav-model">
+         <span class="nav-icon">🤖</span><span data-i18n="nav-model">ML Model</span>
+       </div>
+       <div class="nav-item" data-section="dashboard" onclick="showSection('dashboard',this)" id="nav-dashboard">
+         <span class="nav-icon">📈</span><span data-i18n="nav-dashboard">Dashboard</span>
+       </div>
+       <div class="nav-item" data-section="insights" onclick="showSection('insights',this)" id="nav-insights">
+         <span class="nav-icon">💡</span><span data-i18n="nav-insights">Insights &amp; Report</span>
+       </div>
+     </nav>
+ 
+     <div class="sidebar-footer">
+       <div class="pipeline-progress-mini" data-i18n="nav-progress">Pipeline Progress</div>
+       <div class="progress-bar-mini"><div class="progress-bar-mini-fill" id="global-progress-bar"></div></div>
+     </div>
+   </aside>
+ 
+   <!-- ==================== MAIN CONTENT ==================== -->
+   <main class="main-content">
+ 
+     <!-- TOP BAR -->
+     <header class="topbar">
+       <div class="topbar-title"><span>AnalyticsAI</span> Pro Platform</div>
+       <div class="topbar-actions">
+         <div class="language-selector">
+           <select id="lang-select" class="lang-select" onchange="changeLanguage(this.value)">
+             <option value="en">🌐 English</option>
+             <option value="es">🌐 Español</option>
+             <option value="fr">🌐 Français</option>
+             <option value="de">🌐 Deutsch</option>
+             <option value="hi">🌐 हिन्दी</option>
+             <option value="zh">🌐 中文</option>
+           </select>
+         </div>
+         <div class="status-indicator"><div class="status-dot"></div> <span data-i18n="status-online">Server Online</span></div>
+         <button class="btn btn-secondary btn-sm" onclick="showSection('collect', document.querySelector('[data-section=collect]'))" data-i18n="btn-start-top">▶ Start Pipeline</button>
+       </div>
+     </header>
+ 
+     <div class="page-content">
+ 
+       <!-- ==================== HOME ==================== -->
+       <section class="section active" id="section-home">
+         <div class="hero">
+           <h1 class="hero-title">
+             <span data-i18n="hero-title">Predictive Analytics</span><br/>
+             <span class="grad" data-i18n="hero-grad">Collect · Clean · Analyze · Predict · Visualize</span>
+           </h1>
+           <p class="hero-subtitle" data-i18n="hero-sub">
+             A complete ML pipeline from raw data ingestion to business insights.
+           </p>
+           <div class="btn-group" style="justify-content:center;gap:14px;margin-bottom:40px">
+             <button class="btn btn-primary btn-lg" onclick="showSection('collect', document.querySelector('[data-section=collect]'))" data-i18n="btn-start">🚀 Start Pipeline</button>
+             <button class="btn btn-secondary btn-lg" onclick="showSection('dashboard', document.querySelector('[data-section=dashboard]'))" data-i18n="btn-view-dash">📊 View Dashboard</button>
+           </div>
+         </div>
+ 
+         <!-- Pipeline steps visual -->
+         <div style="margin-bottom:32px">
+           <div style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:24px;font-weight:500" data-i18n="flow-title">COMPLETE PIPELINE FLOW</div>
+           <div class="pipeline-steps" id="pipeline-visual">
+             <div class="pipeline-step" onclick="showSection('collect', document.querySelector('[data-section=collect]'))">
+               <div class="step-circle" id="step-1">🌐</div>
+               <div class="step-label" data-i18n="flow-collect">Data<br/>Collection</div>
+             </div>
+             <div class="step-connector" id="conn-1"></div>
+             <div class="pipeline-step" onclick="showSection('clean', document.querySelector('[data-section=clean]'))">
+               <div class="step-circle" id="step-2">🧹</div>
+               <div class="step-label" data-i18n="flow-clean">ETL &amp;<br/>Cleaning</div>
+             </div>
+             <div class="step-connector" id="conn-2"></div>
+             <div class="pipeline-step" onclick="showSection('eda', document.querySelector('[data-section=eda]'))">
+               <div class="step-circle" id="step-3">🔍</div>
+               <div class="step-label" data-i18n="flow-eda">EDA &amp;<br/>Visuals</div>
+             </div>
+             <div class="step-connector" id="conn-3"></div>
+             <div class="pipeline-step" onclick="showSection('model', document.querySelector('[data-section=model]'))">
+               <div class="step-circle" id="step-4">🤖</div>
+               <div class="step-label" data-i18n="flow-model">ML<br/>Model</div>
+             </div>
+             <div class="step-connector" id="conn-4"></div>
+             <div class="pipeline-step" onclick="showSection('dashboard', document.querySelector('[data-section=dashboard]'))">
+               <div class="step-circle" id="step-5">📊</div>
+               <div class="step-label" data-i18n="flow-dash">Dashboard &amp;<br/>Reporting</div>
+             </div>
+           </div>
+         </div>
+ 
+         <!-- Evaluation criteria cards -->
+         <div style="margin-bottom:12px">
+           <div style="font-size:13px;color:var(--text-muted);font-weight:600;margin-bottom:16px;text-align:center" data-i18n="eval-title">EVALUATION CRITERIA</div>
+           <div class="grid-3" style="gap:12px">
+             <div class="card" style="border-color:rgba(124,58,237,0.3);cursor:pointer" onclick="showSection('collect', document.querySelector('[data-section=collect]'))">
+               <div style="font-size:28px;margin-bottom:10px">🌐</div>
+               <div style="font-weight:700;font-size:14px" data-i18n="card-collect-t">Data Collection </div>
+               <div style="font-size:12px;color:var(--text-muted);margin-top:6px" data-i18n="card-collect-d">APIs (Weather, Stock), CSV/Excel upload, web scraping — multi-source ingestion</div>
+             </div>
+             <div class="card" style="border-color:rgba(6,182,212,0.3);cursor:pointer" onclick="showSection('clean', document.querySelector('[data-section=clean]'))">
+               <div style="font-size:28px;margin-bottom:10px">🧹</div>
+               <div style="font-weight:700;font-size:14px" data-i18n="card-clean-t">Data Cleaning &amp; ETL </div>
+               <div style="font-size:12px;color:var(--text-muted);margin-top:6px" data-i18n="card-clean-d">Missing values, duplicates, outliers (IQR/Z-score), encoding, normalization</div>
+             </div>
+             <div class="card" style="border-color:rgba(245,158,11,0.3);cursor:pointer" onclick="showSection('eda', document.querySelector('[data-section=eda]'))">
+               <div style="font-size:28px;margin-bottom:10px">📊</div>
+               <div style="font-weight:700;font-size:14px" data-i18n="card-eda-t">EDA &amp; Visuals </div>
+               <div style="font-size:12px;color:var(--text-muted);margin-top:6px" data-i18n="card-eda-d">Correlation heatmap, distributions, scatter plots, box plots, feature importance</div>
+             </div>
+             <div class="card" style="border-color:rgba(16,185,129,0.3);cursor:pointer" onclick="showSection('model', document.querySelector('[data-section=model]'))">
+               <div style="font-size:28px;margin-bottom:10px">🤖</div>
+               <div style="font-weight:700;font-size:14px" data-i18n="card-model-t">ML Model &amp; Evaluation </div>
+               <div style="font-size:12px;color:var(--text-muted);margin-top:6px" data-i18n="card-model-d">Linear, Random Forest, XGBoost — RMSE, R², Accuracy, F1 + cross-validation</div>
+             </div>
+             <div class="card" style="border-color:rgba(124,58,237,0.3);cursor:pointer" onclick="showSection('dashboard', document.querySelector('[data-section=dashboard]'))">
+               <div style="font-size:28px;margin-bottom:10px">📈</div>
+               <div style="font-weight:700;font-size:14px" data-i18n="card-dash-t">Dashboard </div>
+               <div style="font-size:12px;color:var(--text-muted);margin-top:6px" data-i18n="card-dash-d">Live KPI cards, interactive charts, real-time pipeline status tracker</div>
+             </div>
+             <div class="card" style="border-color:rgba(6,182,212,0.3);cursor:pointer" onclick="showSection('insights', document.querySelector('[data-section=insights]'))">
+               <div style="font-size:28px;margin-bottom:10px">💡</div>
+               <div style="font-weight:700;font-size:14px" data-i18n="card-insights-t">Insights &amp; Report </div>
+               <div style="font-size:12px;color:var(--text-muted);margin-top:6px" data-i18n="card-insights-d">Auto-generated business insights, recommendations, downloadable HTML report</div>
+             </div>
+           </div>
+         </div>
+       </section>
+ 
+       <!-- ==================== DATA COLLECTION ==================== -->
+       <section class="section" id="section-collect">
+         <div class="section-header">
+           <div class="section-title">🌐 Data Collection</div>
+           <div class="section-desc">Collect data from multiple sources: REST APIs, CSV/Excel upload, web scraping</div>
+         </div>
+ 
+         <div class="grid-2" style="gap:24px;align-items:start">
+           <!-- Left: Source selection -->
+           <div>
+             <div class="card">
+               <div class="card-header">
+                 <div class="card-title">📡 Select Data Source</div>
+               </div>
+               <div class="source-tabs">
+                 <div class="source-tab active" onclick="switchSourceTab('sample',this)">📦 Sample Datasets</div>
+                 <div class="source-tab" onclick="switchSourceTab('api',this)">🔗 Live API</div>
+                 <div class="source-tab" onclick="switchSourceTab('upload',this)">📁 Upload File</div>
+                 <div class="source-tab" onclick="switchSourceTab('scrape',this)">🕸️ Web Scrape</div>
+               </div>
+ 
+               <!-- Sample datasets -->
+               <div id="source-sample">
+                 <div class="dataset-grid" id="dataset-grid">
+                   <div style="padding:20px;color:var(--text-muted);font-size:13px">Loading datasets...</div>
+                 </div>
+                 <div style="margin-top:16px">
+                   <button class="btn btn-primary w-full btn-lg" id="btn-collect-sample" onclick="collectSampleData()">
+                     🚀 Load Selected Dataset
+                   </button>
+                 </div>
+               </div>
+ 
+               <!-- Live API -->
+               <div id="source-api" class="hidden">
+                 <div class="api-grid" id="api-grid">
+                   <div class="api-card selected" data-api="weather" onclick="selectApi(this,'weather')">
+                     <div class="api-name">🌤️ Open-Meteo</div>
+                     <div class="api-url">api.open-meteo.com/v1/forecast</div>
+                     <div class="api-status">● Free | No key needed</div>
+                   </div>
+                   <div class="api-card" data-api="finance" onclick="selectApi(this,'finance')">
+                     <div class="api-name">📈 Finance (Simulated)</div>
+                     <div class="api-url">Historical stock prices</div>
+                     <div class="api-status">● Synthetic data</div>
+                   </div>
+                   <div class="api-card" data-api="ecommerce" onclick="selectApi(this,'ecommerce')">
+                     <div class="api-name">🛒 E-Commerce (Mock)</div>
+                     <div class="api-url">Realistic sales dataset</div>
+                     <div class="api-status">● Generated data</div>
+                   </div>
+                 </div>
+                 <button class="btn btn-cyan w-full btn-lg mt-4" id="btn-collect-api" onclick="collectApiData()">🔗 Fetch API Data</button>
+               </div>
+ 
+               <!-- Upload -->
+               <div id="source-upload" class="hidden">
+                 <div class="upload-zone" id="upload-zone" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+                   <input type="file" id="file-input" accept=".csv,.xlsx,.xls" onchange="handleFileSelect(event)" />
+                   <div class="upload-icon">📁</div>
+                   <div class="upload-text">Drop your file here or click to browse</div>
+                   <div class="upload-sub">Supports CSV, Excel (.xlsx, .xls) • Max 50MB</div>
+                   <div id="upload-filename" style="margin-top:12px;font-size:12px;color:var(--cyan)"></div>
+                 </div>
+                 <button class="btn btn-primary w-full mt-3" id="btn-upload" onclick="uploadFile()" disabled>📤 Upload &amp; Process</button>
+               </div>
+ 
+               <!-- Web scrape -->
+               <div id="source-scrape" class="hidden">
+                 <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Enter a URL to scrape tabular data from a web page.</div>
+                 <div class="form-group">
+                   <label class="form-label">Target URL</label>
+                   <input type="url" id="scrape-url" class="form-input" placeholder="https://en.wikipedia.org/wiki/..." />
+                 </div>
+                 <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px">💡 Try Wikipedia tables or any public data page</div>
+                 <button class="btn btn-primary w-full" onclick="scrapeData()">🕸️ Scrape Data</button>
+               </div>
+             </div>
+           </div>
+ 
+           <!-- Right: Data preview -->
+           <div>
+             <div class="card" id="data-preview-card">
+               <div class="card-header">
+                 <div class="card-title">👁️ Data Preview</div>
+                 <div id="preview-badge"></div>
+               </div>
+               <div id="collect-result">
+                 <div style="text-align:center;padding:40px;color:var(--text-muted)">
+                   <div style="font-size:48px;margin-bottom:12px">📊</div>
+                   <div>Select a data source and click Load to preview your dataset</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+ 
+         <!-- Data quality cards -->
+         <div class="card mt-4" id="quality-card" style="display:none">
+           <div class="card-header">
+             <div class="card-title">📋 Data Quality Overview</div>
+             <button class="btn btn-primary btn-sm" onclick="showSection('clean', document.querySelector('[data-section=clean]'))">Next: Clean Data →</button>
+           </div>
+           <div class="quality-grid" id="quality-grid"></div>
+           <div class="divider"></div>
+           <div class="card-title" style="margin-bottom:12px;font-size:13px">Column Information</div>
+           <div class="col-info-grid" id="col-info-grid"></div>
+         </div>
+       </section>
+ 
+       <!-- ==================== ETL & CLEANING ==================== -->
+       <section class="section" id="section-clean">
+         <div class="section-header">
+           <div class="section-title">🧹 Data Engineering &amp; ETL</div>
+           <div class="section-desc">Clean, transform &amp; load — automated pipeline with configurable options</div>
+         </div>
+ 
+         <div class="grid-2" style="gap:24px;align-items:start">
+           <!-- Controls -->
+           <div class="card">
+             <div class="card-title" style="margin-bottom:20px">⚙️ ETL Configuration</div>
+ 
+             <div class="form-group">
+               <label class="form-label">🗑️ Remove Duplicates</label>
+               <div class="toggle-group">
+                 <label class="toggle-label"><input type="checkbox" id="opt-duplicates" checked /> Remove exact duplicate rows</label>
+               </div>
+             </div>
+ 
+             <div class="form-group">
+               <label class="form-label">🩹 Missing Value Strategy</label>
+               <select class="form-select" id="opt-missing">
+                 <option value="mean">Fill with Mean/Median (Recommended)</option>
+                 <option value="median">Fill with Median</option>
+                 <option value="drop">Drop rows with missing values</option>
+                 <option value="constant">Fill with Zero</option>
+               </select>
+             </div>
+ 
+             <div class="form-group">
+               <label class="form-label">🎯 Outlier Detection</label>
+               <div class="toggle-group"><label class="toggle-label"><input type="checkbox" id="opt-outliers" checked /> Enable outlier handling</label></div>
+               <select class="form-select mt-2" id="opt-outlier-method">
+                 <option value="iqr">IQR Method (Q1-1.5×IQR, Q3+1.5×IQR)</option>
+                 <option value="zscore">Z-Score Method (±3σ)</option>
+               </select>
+             </div>
+ 
+             <div class="form-group">
+               <label class="form-label">⚙️ Feature Engineering</label>
+               <div class="toggle-group"><label class="toggle-label"><input type="checkbox" id="opt-features" checked /> Extract date/time features</label></div>
+             </div>
+ 
+             <div class="form-group">
+               <label class="form-label">🏷️ Categorical Encoding</label>
+               <div class="toggle-group"><label class="toggle-label"><input type="checkbox" id="opt-encode" checked /> Label-encode categorical columns</label></div>
+             </div>
+ 
+             <div class="form-group">
+               <label class="form-label">📏 Feature Normalization</label>
+               <div class="toggle-group"><label class="toggle-label"><input type="checkbox" id="opt-normalize" checked /> Normalize numeric features</label></div>
+               <select class="form-select mt-2" id="opt-scaler">
+                 <option value="standard">Standard Scaler (μ=0, σ=1)</option>
+                 <option value="minmax">MinMax Scaler (0–1 range)</option>
+               </select>
+             </div>
+ 
+             <button class="btn btn-primary w-full btn-lg" onclick="runCleaning()">
+               ▶ Run ETL Pipeline
+             </button>
+           </div>
+ 
+           <!-- Results -->
+           <div>
+             <div id="clean-result">
+               <div style="text-align:center;padding:48px;color:var(--text-muted)">
+                 <div style="font-size:48px;margin-bottom:12px">🧹</div>
+                 <div>Configure ETL options and click Run Pipeline</div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+ 
+       <!-- ==================== EDA ==================== -->
+       <section class="section" id="section-eda">
+         <div class="section-header">
+           <div class="section-title">🔍 Exploratory Data Analysis</div>
+           <div class="section-desc">Find patterns, trends, correlations, and anomalies in your data</div>
+         </div>
+ 
+         <div class="btn-group mb-3">
+           <button class="btn btn-primary btn-lg" onclick="runEDA()">🔍 Run Full EDA</button>
+           <button class="btn btn-secondary btn-sm" onclick="showSection('model', document.querySelector('[data-section=model]'))">Next: ML Model →</button>
+         </div>
+ 
+         <div id="eda-result">
+           <div style="text-align:center;padding:60px;color:var(--text-muted)">
+             <div style="font-size:48px;margin-bottom:12px">🔍</div>
+             <div>Click "Run Full EDA" to analyze your dataset</div>
+           </div>
+         </div>
+       </section>
+ 
+       <!-- ==================== ML MODEL ==================== -->
+       <section class="section" id="section-model">
+         <div class="section-header">
+           <div class="section-title">🤖 ML Model &amp; Evaluation</div>
+           <div class="section-desc">Train, evaluate and compare multiple machine learning models</div>
+         </div>
+ 
+         <div class="grid-2" style="gap:24px;align-items:start">
+           <!-- Training config -->
+           <div class="card">
+             <div class="card-title" style="margin-bottom:20px">🎛️ Training Configuration</div>
+ 
+             <div class="form-group">
+               <label class="form-label">🤖 Select Algorithm</label>
+               <div class="model-selector" id="model-selector">
+                 <div class="model-btn selected" data-model="random_forest" onclick="selectModel(this,'random_forest')"><div class="model-btn-icon">🌳</div><div class="model-btn-name">Random Forest</div></div>
+                 <div class="model-btn" data-model="xgboost" onclick="selectModel(this,'xgboost')"><div class="model-btn-icon">⚡</div><div class="model-btn-name">XGBoost</div></div>
+                 <div class="model-btn" data-model="gradient_boost" onclick="selectModel(this,'gradient_boost')"><div class="model-btn-icon">🚀</div><div class="model-btn-name">Gradient Boost</div></div>
+                 <div class="model-btn" data-model="linear" onclick="selectModel(this,'linear')"><div class="model-btn-icon">📐</div><div class="model-btn-name">Linear</div></div>
+                 <div class="model-btn" data-model="decision_tree" onclick="selectModel(this,'decision_tree')"><div class="model-btn-icon">🌿</div><div class="model-btn-name">Decision Tree</div></div>
+               </div>
+             </div>
+ 
+             <div class="form-group">
+               <label class="form-label">🎯 Target Column</label>
+               <select class="form-select" id="target-select">
+                 <option value="">Auto-detect from dataset</option>
+               </select>
+             </div>
+ 
+             <div class="form-group">
+               <label class="form-label">📊 Test Set Size: <span id="test-size-val">20%</span></label>
+               <div class="slider-row">
+                 <input type="range" min="10" max="40" value="20" step="5" id="test-size-slider"
+                        oninput="document.getElementById('test-size-val').textContent=this.value+'%'" />
+               </div>
+             </div>
+ 
+             <button class="btn btn-primary w-full btn-lg" id="btn-train" onclick="trainModel()">
+               🚀 Train Model
+             </button>
+           </div>
+ 
+           <!-- Results -->
+           <div id="model-result">
+             <div style="text-align:center;padding:48px;color:var(--text-muted)">
+               <div style="font-size:48px;margin-bottom:12px">🤖</div>
+               <div>Configure and train a model to see results</div>
+             </div>
+           </div>
+         </div>
+ 
+         <!-- Full width results -->
+         <div id="model-charts" style="display:none;margin-top:24px">
+           <div class="grid-2" style="gap:20px">
+             <div class="chart-card">
+               <div class="chart-title">📊 Actual vs Predicted</div>
+               <div class="chart-container" style="height:280px"><canvas id="actual-pred-chart"></canvas></div>
+             </div>
+             <div class="chart-card">
+               <div class="chart-title">🌳 Feature Importance</div>
+               <div id="feature-imp-list" class="feat-imp-list"></div>
+             </div>
+           </div>
+           <div class="chart-card mt-4">
+             <div class="chart-title">🏆 Model Comparison — All Algorithms</div>
+             <div class="chart-container" style="height:220px"><canvas id="model-compare-chart"></canvas></div>
+           </div>
+         </div>
+ 
+         <!-- Prediction -->
+         <div class="card mt-4" id="predict-section" style="display:none">
+           <div class="card-header">
+             <div class="card-title">🔮 Make a Prediction</div>
+             <span class="badge badge-green">Live Inference</span>
+           </div>
+           <div class="predict-grid" id="predict-form"></div>
+           <div class="btn-group mt-3">
+             <button class="btn btn-cyan" onclick="makePrediction()">🔮 Predict</button>
+             <button class="btn btn-secondary" onclick="fillRandomValues()">🎲 Random Values</button>
+           </div>
+           <div class="predict-result" id="predict-result">
+             <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">PREDICTED VALUE</div>
+             <div class="predict-val" id="predict-value">—</div>
+             <div class="predict-ci" id="predict-ci"></div>
+           </div>
+         </div>
+       </section>
+ 
+       <!-- ==================== DASHBOARD ==================== -->
+       <section class="section" id="section-dashboard">
+         <div class="section-header">
+           <div class="section-title">📈 Interactive Dashboard</div>
+           <div class="section-desc">Live KPI monitoring, time-series charts, and pipeline status</div>
+         </div>
+ 
+         <div class="btn-group mb-3">
+           <button class="btn btn-primary" onclick="loadDashboard()">🔄 Refresh Dashboard</button>
+           <span id="dashboard-last-update" style="font-size:11px;color:var(--text-muted);align-self:center"></span>
+         </div>
+ 
+         <div class="kpi-grid" id="kpi-grid">
+           <!-- KPI cards rendered by JS -->
+           <div class="kpi-card purple"><div class="kpi-card-bg">📊</div><div class="kpi-icon">📊</div><div class="kpi-value">—</div><div class="kpi-label">Total Records</div></div>
+           <div class="kpi-card cyan"><div class="kpi-card-bg">⚡</div><div class="kpi-icon">⚡</div><div class="kpi-value">—</div><div class="kpi-label">Features</div></div>
+           <div class="kpi-card green"><div class="kpi-card-bg">🎯</div><div class="kpi-icon">🎯</div><div class="kpi-value">—</div><div class="kpi-label">Model Score</div></div>
+           <div class="kpi-card amber"><div class="kpi-card-bg">📉</div><div class="kpi-icon">📉</div><div class="kpi-value">—</div><div class="kpi-label">Error Metric</div></div>
+         </div>
+ 
+         <div class="dashboard-charts">
+           <div class="chart-card">
+             <div class="chart-title">📈 Target Variable — Time Series View</div>
+             <div class="chart-container" style="height:300px"><canvas id="timeseries-chart"></canvas></div>
+           </div>
+           <div class="card">
+             <div class="card-title mb-3">🔄 Pipeline Status</div>
+             <div class="pipeline-tracker" id="pipeline-tracker">
+               <div class="tracker-step"><div class="tracker-dot pending" id="tk-1"></div><div class="tracker-name">Data Collection</div><div class="tracker-status pending" id="tk-1-s">Pending</div></div>
+               <div class="tracker-step"><div class="tracker-dot pending" id="tk-2"></div><div class="tracker-name">ETL &amp; Cleaning</div><div class="tracker-status pending" id="tk-2-s">Pending</div></div>
+               <div class="tracker-step"><div class="tracker-dot pending" id="tk-3"></div><div class="tracker-name">EDA Analysis</div><div class="tracker-status pending" id="tk-3-s">Pending</div></div>
+               <div class="tracker-step"><div class="tracker-dot pending" id="tk-4"></div><div class="tracker-name">Model Training</div><div class="tracker-status pending" id="tk-4-s">Pending</div></div>
+             </div>
+           </div>
+         </div>
+ 
+         <div class="chart-card mt-4" id="features-bar-card">
+           <div class="chart-title">📊 Feature Summary — Mean Values</div>
+           <div class="chart-container" style="height:220px"><canvas id="features-chart"></canvas></div>
+         </div>
+       </section>
+ 
+       <!-- ==================== INSIGHTS ==================== -->
+       <section class="section" id="section-insights">
+         <div class="section-header">
+           <div class="section-title">💡 Insights &amp; Business Report</div>
+           <div class="section-desc">Auto-generated business insights, recommendations &amp; downloadable report</div>
+         </div>
+ 
+         <div class="btn-group mb-3">
+           <button class="btn btn-primary btn-lg" onclick="loadInsights()">💡 Generate Insights</button>
+           <button class="btn btn-success" onclick="downloadReportPDF()">📄 Download PDF Report</button>
+         </div>
+ 
+         <div id="insights-result">
+           <div style="text-align:center;padding:60px;color:var(--text-muted)">
+             <div style="font-size:48px;margin-bottom:12px">💡</div>
+             <div>Click "Generate Insights" to analyze your pipeline results</div>
+           </div>
+         </div>
+       </section>
+ 
+     </div><!-- /page-content -->
+   </main>
+ </div><!-- /app-container -->
+ 
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+ <script src="app.js"></script>
+ </body>
+ </html>
